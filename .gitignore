@@ -1,0 +1,8 @@
+*.wav
+*.m4a
+*.mp3
+originals-cache/
+prepare-wav.ps1
+/originals-decoder/*
+!/originals-decoder/playback.js
+!/originals-decoder/worker.js
