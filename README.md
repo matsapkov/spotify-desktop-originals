@@ -4,18 +4,13 @@
 
 ## Установка на Windows
 
-Установите [Spicetify](https://spicetify.app/docs/getting-started/) для настольного Spotify. В PowerShell из папки проекта выполните команды ниже. Последняя команда применяет конфигурацию и перезапускает Spotify.
+Установите Spotify Desktop, откройте его и войдите в аккаунт. Затем вставьте одну команду в Командную строку (CMD) или PowerShell:
 
-    .\install-decoder.ps1
-    $config = spicetify -c
-    $extensions = Join-Path (Split-Path $config) Extensions
-    New-Item -ItemType Directory -Force -Path $extensions | Out-Null
-    Copy-Item -LiteralPath .\spicetify-originals.js -Destination $extensions
-    spicetify config extensions spicetify-originals.js
-    spicetify -n apply
-    $assets = Join-Path (spicetify config spotify_path) Apps\xpui\extensions
-    Copy-Item -Recurse -Force .\originals-decoder -Destination $assets
-    spicetify restart
+```bat
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((Invoke-RestMethod 'https://raw.githubusercontent.com/matsapkov/spotify-desktop-originals/main/install.ps1')))"
+```
+
+Команда скачивает и запускает установщик из этого репозитория. Он установит Spicetify через WinGet, если тот ещё не установлен, скачает зависимости декодера и перезапустит Spotify. Git и Node.js для установки не требуются.
 
 ## Прослушивание
 

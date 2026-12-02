@@ -7,7 +7,7 @@ $packages = @(
 foreach ($package in $packages) {
     $archive = [IO.Path]::GetTempFileName()
     try {
-        Invoke-WebRequest $package.Url -OutFile $archive
+        Invoke-WebRequest -UseBasicParsing $package.Url -OutFile $archive
         $sha = [Security.Cryptography.SHA512]::Create()
         try { $actual = [Convert]::ToBase64String($sha.ComputeHash([IO.File]::ReadAllBytes($archive))) }
         finally { $sha.Dispose() }
